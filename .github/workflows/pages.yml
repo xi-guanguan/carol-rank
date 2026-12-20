@@ -1,0 +1,62 @@
+name: Carol Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '12,32,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: carol-pages
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: KingSystemHaiGo/TTMRank
+          ref: f8c8bb6d799b28c457de28fb851aca95f9d49e83
+          path: engine
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: rolling
+          key: carol-history-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: carol-history-
+      - name: Collect TapTap rankings
+        working-directory: engine
+        env:
+          TTMRANK_CHANGE_STATE_PATH: ${{ github.workspace }}/rolling/change-state.json
+          TTMRANK_HEAT_HISTORY_PATH: ${{ github.workspace }}/rolling/heat-history.json
+        run: python app/fetcher.py
+      - name: Check and assemble public files
+        run: python assemble.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: collect
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

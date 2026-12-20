@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 920">
+ <defs>
+  <path id="f" d="M0 9Q14 -3 36 7L48 1 45 8 48 15 35 10Q29 15 22 15L18 19 16 15Q7 15 0 9" />
+  <g id="s">
+   <use href="#f" transform="translate(10 54) rotate(-12)"/>
+   <use href="#f" transform="translate(61 15) scale(.7)"/>
+   <use href="#f" transform="translate(82 70) scale(1.1)"/>
+   <use href="#f" transform="translate(121 31) scale(.53)"/>
+   <use href="#f" transform="translate(152 62) scale(.66)"/>
+   <use href="#f" transform="translate(175 27) scale(.94)"/>
+   <use href="#f" transform="translate(205 51) scale(.5)"/>
+   <use href="#f" transform="translate(164 101) scale(.54)"/>
+  </g>
+ </defs>
+ <g fill="#5edefc" opacity=".35">
+  <use href="#s" transform="translate(691 11) rotate(4) scale(-.65 .65)"/>
+  <use href="#s" transform="translate(1285 190) rotate(-24) scale(1.45)"/>
+  <use href="#s" transform="translate(96 365) rotate(22) scale(-1 1)"/>
+  <use href="#s" transform="translate(1317 739) rotate(-23) scale(.7)"/>
+  <use href="#s" transform="translate(259 740) rotate(8) scale(-1.5 1.5)"/>
+ </g>
+ <g stroke="#58eccb" opacity=".4" fill="none">
+  <circle cx="86" cy="83" r="6"/><circle cx="65" cy="126" r="14"/><circle cx="38" cy="146" r="4"/><circle cx="1370" cy="487" r="18"/><circle cx="1390" cy="449" r="5"/><circle cx="1405" cy="400" r="9"/>
+ </g>
+</svg>

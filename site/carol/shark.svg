@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 640 330" fill="none">
+ <defs>
+  <linearGradient id="fin" x2="0.15" y2="1">
+   <stop stop-color="#6df9ff"/><stop offset=".35" stop-color="#198ed1"/><stop offset="1" stop-color="#0a336f"/>
+  </linearGradient>
+  <linearGradient id="back" x2=".28" y2="1">
+   <stop stop-color="#96fff2"/><stop offset=".35" stop-color="#209fcf"/><stop offset=".79" stop-color="#1154a4"/><stop offset="1" stop-color="#172c6e"/>
+  </linearGradient>
+  <pattern id="dots" width="46" height="23" patternUnits="userSpaceOnUse" patternTransform="rotate(-12) skewX(15)" fill="#b3ffff">
+   <circle cx="7" cy="8" r="3.3"/><circle cx="29" cy="7" r="2"/><circle cx="20" cy="19" r="2.1"/><circle cx="40" cy="17" r="3.4"/>
+   <path d="M1 0v23" stroke="#90fbff" opacity=".45"/>
+  </pattern>
+  <path id="whale" d="M68 196C47 182 68 156 112 131Q178 92 299 98C403 105 452 124 526 71L545 92C472 139 402 132 317 164Q138 244 68 196"/>
+  <path id="fish" d="M0 5Q15 -4 31 5L39 0 38 6 41 12 31 7Q10 13 0 5" fill="#74edff"/>
+ </defs>
+ <g opacity=".82">
+  <use href="#fish" transform="translate(48 95) rotate(-23)"/><use href="#fish" transform="translate(86 62) rotate(-9) scale(.8)"/>
+  <use href="#fish" transform="translate(129 60) rotate(-12) scale(.52)"/><use href="#fish" transform="translate(12 83) rotate(-11) scale(.64)"/>
+  <use href="#fish" transform="translate(333 208) rotate(-14) scale(.9)"/><use href="#fish" transform="translate(401 204) rotate(-23) scale(.7)"/>
+  <use href="#fish" transform="translate(463 173) rotate(-20) scale(1.2)"/><use href="#fish" transform="translate(386 231) rotate(-17) scale(.48)"/>
+ </g>
+ <g transform="rotate(-4 300 150)">
+  <path fill="url(#fin)" d="M253 105Q288 77 342 37Q358 29 351 45Q333 92 369 107M391 111Q435 74 429 91L433 111M172 190Q151 226 91 267Q83 275 107 271Q190 256 227 189"/>
+  <path fill="#9ff" d="M255 104Q348 28 352 39Q336 43 284 99"/>
+  <path fill="url(#fin)" d="M507 84C548 63 504 20 547 4Q534 29 548 53C573 103 586 99 617 92Q586 133 553 103Q543 94 508 110"/>
+  <path fill="#58e8f1" d="M513 83Q531 76 529 47Q538 70 523 83M548 92Q581 111 615 94Q580 123 548 92"/>
+  <use href="#whale" fill="url(#back)"/>
+  <use href="#whale" fill="url(#dots)" opacity=".74"/>
+  <path fill="#a2e8ff" d="M62 192C89 206 130 175 163 177C324 187 299 129 473 116Q419 134 335 164C226 217 95 241 62 192"/>
+  <path fill="#edfff8" d="M68 199Q124 214 212 198Q116 231 68 199"/>
+  <path fill="#adfffc" d="M63 171Q126 84 310 99Q133 98 63 171"/>
+  <path d="M64 190q18 5 38-4" stroke="#0a2e5a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="123" cy="167" r="8" fill="#091e49" stroke="#6bdeff" stroke-width="2"/><circle cx="121" cy="164" r="2.8" fill="white"/>
+  <path d="M181 145q-6 15 2 37m9-39q-5 15 2 35m10-36q-5 16 1 32m9-34q-3 15 2 30" stroke="#135097" stroke-width="3" stroke-linecap="round"/>
+  <path fill="url(#fin)" d="M222 160Q243 216 361 263Q381 270 365 250Q283 171 277 151"/>
+  <path fill="#555fcb" d="M225 168Q262 222 365 264Q244 228 225 168"/>
+  <path fill="url(#dots)" opacity=".72" d="M239 171Q263 213 360 254Q286 191 276 161"/>
+ </g>
+ <path d="M66 242l3 13 11 2-11 3-3 15-3-15-10-3 10-2M462 46l3 13 11 2-11 3-3 15-3-15-10-3 10-2" fill="#abfff1"/>
+ <g stroke="#baffff" stroke-width="1.5" opacity=".67"><circle cx="41" cy="170" r="6"/><circle cx="26" cy="143" r="11"/><circle cx="56" cy="123" r="3"/><circle cx="191" cy="62" r="5"/><circle cx="184" cy="33" r="9"/></g>
+</svg>

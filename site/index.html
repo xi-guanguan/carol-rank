@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡洛游报 · TapTap 制造游戏榜单</title>
+<link rel="icon" href="carol/whale.svg">
+<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="carol/site.css">
+<link rel="stylesheet" href="carol/depth.css">
+<script type="module" src="carol/depth.js"></script>
+<script defer src="carol/core.js"></script><script defer src="carol/shell.js"></script><script defer src="carol/front.js"></script><script type="module" src="carol/stage.js"></script>
+</head>
+<body data-page="carol">
+<header class="intel-header"></header>
+<main>
+<section class="sky"><div class="horizon"></div><canvas id="ocean" aria-hidden="true"></canvas><div class="deck">
+<img class="isle" src="carol/island.svg" alt="">
+<svg class="flight" viewBox="0 0 640 180" fill="none" aria-hidden="true">
+<path stroke="white" stroke-width="2.4" stroke-dasharray="8 8" d="M25 137C147 143 257 51 203 41S204 137 349 83L460 36"/>
+<g transform="translate(440 18) rotate(-17)"><path fill="#fff" d="M0 10 92 0 25 30Z"/><path fill="#609fe7" d="m25 30 3 21L92 0Z"/><path fill="#effaff" d="M30 33 92 0 68 55Z"/><path fill="#418be3" d="M28 51l17-10-15-8Z"/></g>
+<path stroke="#357abe" stroke-width="3" stroke-linecap="round" d="M90 73q13-2 19 6 4-10 15-12M135 44q8-1 12 4 2-6 10-8"/>
+</svg>
+<div class="opening"><div class="eyebrow"><strong>TapTap</strong> 制造<span></span>独立游戏榜单</div>
+<h1><span>卡洛</span><em>游报</em><i aria-hidden="true">✦</i></h1>
+<div class="edition" id="stamp"></div>
+<button class="lucky" disabled>随机看一款</button></div>
+<button class="pose" disabled aria-label="让卡洛儿推荐一款游戏"><img src="carol/wave.webp" alt="卡洛儿和小鲸鱼"></button>
+</div>
+<svg class="tide" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path fill="#48e4ce88" d="M0 5Q160 46 391 23T850 26T1440 3V50H0Z"/><path fill="#074069" d="M0 16Q180 56 410 30T903 32T1440 12V50H0Z"/></svg>
+</section>
+<div class="depth">
+<div class="water-column" aria-hidden="true"><canvas id="rays"></canvas><div class="shoal"></div></div>
+<div class="deck layout">
+<section class="board">
+<div class="titlebar"><h2><i></i><b>TapTap</b> 制造榜</h2><label class="find"><span></span><input type="search" placeholder="搜索游戏或开发者" aria-label="搜索游戏或开发者"></label></div>
+<div class="filters" aria-label="榜单切换"></div>
+<div id="list" aria-live="polite">正在读取榜单…</div>
+</section>
+<aside class="side">
+<section class="show"><div class="titlebar"><h2><i></i>卡洛放映室</h2><a href="https://space.bilibili.com/3546770573363401/video" target="_blank" rel="noopener">更多视频 ↗</a></div>
+<a class="cover" hidden target="_blank" rel="noopener"><img alt=""><i aria-hidden="true"></i><span></span></a>
+<div id="featured"></div></section>
+<section class="numbers"><h2><i></i>收录概览</h2><div id="totals"></div><a href="brief.html">查看重点变化 →</a></section>
+<img class="shark" src="carol/shark.svg" alt="">
+</aside>
+</div>
+<footer class="deck credit">数据来自 TapTap 排行榜 · 非官方产品 <a href="https://github.com/KingSystemHaiGo/TTMRank">数据引擎 TTMRank ↗</a></footer>
+</div></main>
+<dialog id="detail" aria-labelledby="gameName"><button class="dismiss" aria-label="关闭"></button><div id="info"></div></dialog>
+</body></html>

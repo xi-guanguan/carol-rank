@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="TTMRank 全部游戏变化：按时间、范围、变化类型、平台和游戏名称筛选排名、评分及榜单覆盖事件。">
+  <title>全部游戏变化 · 卡洛游报</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/changes.css?v=1">
+  <script type="module" src="js/dist/changes-app.js?v=1"></script>
+  <link rel="icon" href="carol/whale.svg">
+  <link rel="stylesheet" href="carol/site.css">
+  <link rel="stylesheet" href="carol/atlas.css" media="screen">
+  <script defer src="carol/core.js"></script>
+  <script defer src="carol/shell.js"></script>
+  <script type="module" src="carol/stage.js"></script>
+</head>
+<body data-page="changes">
+  <header class="intel-header"></header>
+
+  <main class="reading-container changes-main">
+    <section class="changes-intro" aria-labelledby="changesTitle">
+      <div><h1 id="changesTitle">TapTap 榜单变化</h1><p>筛选排名、进出榜、评分与榜单覆盖事件。</p></div>
+      <div class="changes-update"><span>最近采集</span><strong id="changesFreshness" role="status" aria-live="polite" aria-atomic="true">正在读取最新变化</strong></div>
+      <div class="guide" data-arm="wave" aria-hidden="true"></div>
+    </section>
+
+    <section class="changes-filters" aria-label="变化筛选">
+      <div class="filter-modes">
+        <div class="range-switch" role="group" aria-label="变化时间范围">
+          <button type="button" data-range="1h" aria-pressed="false">最近1小时</button>
+          <button type="button" data-range="24h" aria-pressed="true">最近24小时</button>
+          <button type="button" data-range="7d" aria-pressed="false">最近7天</button>
+        </div>
+        <div class="scope-switch" role="group" aria-label="游戏范围">
+          <button type="button" data-scope="made" aria-pressed="true">TapTap制造</button>
+          <button type="button" data-scope="all" aria-pressed="false">全站参考</button>
+        </div>
+      </div>
+      <div class="filter-fields">
+        <label><span>变化类型</span><select id="changeType"><option value="all">全部变化</option><option value="rank">排名变化</option><option value="appearance">进出榜</option><option value="score">评分变化</option><option value="coverage">榜单覆盖</option></select></label>
+        <label><span>平台</span><select id="changePlatform"><option value="all">全部平台</option><option value="android">Android</option><option value="ios">iOS</option></select></label>
+        <label class="query-field"><span>游戏名称</span><input id="changeQuery" type="search" placeholder="搜索游戏" autocomplete="off"></label>
+        <button id="clearChanges" class="clear-filter" type="button" hidden>清除筛选</button>
+      </div>
+    </section>
+
+    <section class="complete-feed" aria-labelledby="feedTitle">
+      <div class="complete-feed-head">
+        <div><h2 id="feedTitle">变化记录</h2><span id="changeCount">—</span></div>
+        <div class="view-switch" role="group" aria-label="变化呈现方式">
+          <button type="button" data-view="list" aria-pressed="true">列表</button>
+          <button type="button" data-view="map" aria-pressed="false">变化图谱</button>
+        </div>
+      </div>
+      <p id="changesPartialNotice" class="partial-notice" hidden>本轮采集不完整，已暂停生成跌出榜单和覆盖减少事件。</p>
+      <div id="changesListView">
+        <div id="changesFeed" class="change-feed" aria-live="polite"><div class="feed-state"><strong>正在读取最新变化</strong></div></div>
+        <button id="loadCompleteChanges" class="load-complete-changes" type="button" hidden>加载完整记录</button>
+      </div>
+      <div id="changesMapView" class="changes-map-view" hidden>
+        <div class="change-map-shell">
+          <div class="change-map-axis" aria-hidden="true"><span>排名变化</span><span>进出榜</span><span>评分变化</span><span>榜单覆盖</span></div>
+          <div id="changeMapCanvas" class="change-map-host" role="img" aria-label="变化时间图谱。横向位置表示观察时间，纵向泳道区分四类事件，节点大小表示重要度。"></div>
+          <div class="change-map-time" aria-hidden="true"><span id="changeMapStart">较早</span><span>最新观察</span></div>
+          <div id="changeMapState" class="change-map-state" role="status" aria-live="polite">切换到图谱后加载可视化引擎</div>
+        </div>
+        <div class="change-map-reading">
+          <div><strong>读图方式</strong><p>横轴为时间；纵向依次是排名、进出榜、评分和榜单覆盖。向上三角代表正向变化，向下三角代表负向变化，节点越大，变化越重要。相近时段、同类同向的变化只展示代表事件。</p></div>
+          <div><strong>重点事件</strong><p>下方列表保留精确值和键盘操作，点击图谱节点或事件名称均可打开同一详情。</p></div>
+        </div>
+        <div id="changeMapEvents" class="change-map-events" aria-label="图谱重点事件"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="reading-container changes-footer"><a href="brief.html">返回重点变化</a><span>数据来源 TapTap 排行榜 · 非 TapTap 官方产品</span></footer>
+</body>
+</html>
