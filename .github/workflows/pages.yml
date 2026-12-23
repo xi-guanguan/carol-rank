@@ -36,12 +36,13 @@ jobs:
           path: rolling
           key: carol-history-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: carol-history-
+      - name: Verify collector guard tests
+        run: python -m unittest test_collect.py
       - name: Collect TapTap rankings
-        working-directory: engine
         env:
           TTMRANK_CHANGE_STATE_PATH: ${{ github.workspace }}/rolling/change-state.json
           TTMRANK_HEAT_HISTORY_PATH: ${{ github.workspace }}/rolling/heat-history.json
-        run: python app/fetcher.py
+        run: python collect.py engine
       - name: Check and assemble public files
         run: python assemble.py
       - uses: actions/upload-pages-artifact@v3
